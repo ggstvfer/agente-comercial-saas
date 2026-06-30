@@ -36,8 +36,8 @@ export default function Checkout() {
       nome,
       email,
       telefone,
-      plano: planosInfo.id,
-      preco: planosInfo.preco,
+      plano: planosInfo!.id,
+      preco: planosInfo!.preco,
       recorrencia: 'Mensal' as const,
     }
 

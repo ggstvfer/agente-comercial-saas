@@ -8,7 +8,7 @@
 
 const OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions";
 
-export async function askAgent(messages: any[], model: string = "deepseek/deepseek-v4-flash") {
+export async function askAgent(messages: any[], model: string = "anthropic/claude-3.5-sonnet") {
   const apiKey = import.meta.env.VITE_OPENROUTER_API_KEY;
 
   if (!apiKey) {
@@ -25,6 +25,7 @@ export async function askAgent(messages: any[], model: string = "deepseek/deepse
     },
     body: JSON.stringify({
       model: model,
+      temperature: 0.5,
       messages: messages,
     }),
   });
